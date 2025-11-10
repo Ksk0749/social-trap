@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Awareness Quiz - Caught in the Net</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/quiz.css') }}">
+    <!-- GSAP for smooth question transitions -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body>
+    <!-- Watermark Background Container -->
+    <div class="watermark-bg"></div>
+
+    <div class="quiz-wrapper">
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <p class="question-counter">Question <span id="currentQuestionNum">1</span> of 5</p>
+
+        <!-- Quiz Content Container -->
+        <div class="quiz-card">
+            <form id="quizForm" action="{{ url_for('submit_quiz') }}" method="POST">
+                
+                <!-- Question 1 -->
+                <div class="question-slide active" data-question="1">
+                    <h2>How soon after waking up do you check your phone?</h2>
+                    <div class="options-group">
+                        <label class="option">
+                            <input type="radio" name="q1" value="a" required>
+                            <span class="option-text">After I'm up, dressed, and have started my day.</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q1" value="b">
+                            <span class="option-text">Within the first 30 minutes, while getting ready.</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q1" value="c">
+                            <span class="option-text">It's my alarm; I check notifications immediately.</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Question 2 -->
+                <div class="question-slide" data-question="2">
+                    <h2>You're waiting in a line. What's your first instinct?</h2>
+                    <div class="options-group">
+                        <label class="option">
+                            <input type="radio" name="q2" value="a" required>
+                            <span class="option-text">Look around, think, or just wait patiently.</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q2" value="b">
+                            <span class="option-text">Check my phone if I've waited more than a minute.</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q2" value="c">
+                            <span class="option-text">Instantly pull out my phone to scroll.</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Question 3 -->
+                <div class="question-slide" data-question="3">
+                    <h2>Do you ever feel "phantom vibrations"?</h2>
+                    <div class="options-group">
+                        <label class="option">
+                            <input type="radio" name="q3" value="a" required>
+                            <span class="option-text">Rarely, if ever.</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q3" value="b">
+                            <span class="option-text">Sometimes, if I'm expecting a message.</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q3" value="c">
+                            <span class="option-text">Yes, I often check for notifications that aren't there.</span>
+                        </label>
+                    </div>
+                </div>
+
+                 <!-- Question 4 -->
+                <div class="question-slide" data-question="4">
+                    <h2>How often do you close an app, only to immediately re-open it?</h2>
+                    <div class="options-group">
+                        <label class="option">
+                            <input type="radio" name="q4" value="a" required>
+                            <span class="option-text">Never, I close it when I'm done.</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q4" value="b">
+                            <span class="option-text">Occasionally, but I usually catch myself.</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q4" value="c">
+                            <span class="option-text">All the time. It's total muscle memory.</span>
+                        </label>
+                    </div>
+                </div>
+
+                 <!-- Question 5 -->
+                <div class="question-slide" data-question="5">
+                    <h2>How do you feel after 30+ minutes of "endless scrolling"?</h2>
+                    <div class="options-group">
+                        <label class="option">
+                            <input type="radio" name="q5" value="a" required>
+                            <span class="option-text">Informed, entertained, or connected.</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q5" value="b">
+                            <span class="option-text">Neutral, like I just wasted some time.</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q5" value="c">
+                            <span class="option-text">Drained, anxious, or comparing myself to others.</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Navigation Buttons -->
+                <div class="quiz-nav">
+                    <button type="button" id="nextBtn" class="cta-button" disabled>Next Question →</button>
+                    <button type="submit" id="submitBtn" class="cta-button" style="display: none;">See My Results</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/quiz.js') }}"></script>
+</body>
+</html>

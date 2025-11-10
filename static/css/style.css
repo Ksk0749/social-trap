@@ -1,0 +1,291 @@
+:root {
+    --primary-red: #E74C3C; /* A strong red for action/warning */
+    --secondary-red: #C0392B; /* Darker red for hover */
+    --dark-bg: #1a1a1a;
+    --light-text: #f0f0f0;
+    --gray-text: #ccc;
+    --font-heading: 'Montserrat', sans-serif;
+    --font-body: 'Roboto', sans-serif;
+}
+
+/* Base Styles */
+body {
+    margin: 0;
+    font-family: var(--font-body);
+    background-color: var(--dark-bg);
+    color: var(--light-text);
+    display: flex;
+    flex-direction: column; /* Allow header, main, footer to stack */
+    min-height: 100vh;
+    overflow-x: hidden; /* Prevent horizontal scroll on small screens */
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px; /* Padding on sides, removed top/bottom as header/footer have their own */
+    text-align: center;
+    flex-grow: 1; /* Allow main content to take available space */
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header & Navigation */
+.main-header {
+    background-color: var(--dark-bg);
+    padding: 20px 0;
+    width: 100%;
+    z-index: 1000; /* Ensure it stays on top */
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.logo {
+    font-family: var(--font-heading);
+    font-size: 1.8em;
+    font-weight: 700;
+    color: var(--primary-red);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.logo:hover {
+    color: var(--light-text);
+}
+
+.nav-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links li a {
+    color: var(--gray-text);
+    text-decoration: none;
+    font-size: 1.1em;
+    font-weight: 400;
+    transition: color 0.3s ease;
+}
+
+.nav-links li a:hover,
+.nav-links li a.quiz-link {
+    color: var(--primary-red);
+    font-weight: 700;
+}
+
+/* Hamburger Menu (for mobile) */
+.hamburger {
+    display: none; /* Hidden by default on desktop */
+    flex-direction: column;
+    cursor: pointer;
+    gap: 6px;
+    padding: 10px;
+}
+
+.hamburger span {
+    width: 25px;
+    height: 3px;
+    background-color: var(--light-text);
+    border-radius: 2px;
+    transition: all 0.3s ease-in-out;
+}
+
+/* Mobile Navigation Toggle */
+@media (max-width: 768px) {
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        position: absolute;
+        top: 80px; /* Adjust based on header height */
+        left: 0;
+        background-color: var(--dark-bg);
+        padding: 20px 0;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        z-index: 999;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-links li {
+        text-align: center;
+        margin: 10px 0;
+    }
+
+    .hamburger {
+        display: flex;
+    }
+
+    /* Hamburger animation when active */
+    .hamburger.active span:nth-child(1) {
+        transform: translateY(9px) rotate(45deg);
+    }
+    .hamburger.active span:nth-child(2) {
+        opacity: 0;
+    }
+    .hamburger.active span:nth-child(3) {
+        transform: translateY(-9px) rotate(-45deg);
+    }
+}
+
+
+/* Hero Section */
+.hero-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 60px; /* Space between image and text */
+    flex-grow: 1; /* Allows it to push footer down */
+    padding: 60px 0; /* Vertical padding */
+}
+
+@media (min-width: 768px) {
+    .hero-section {
+        flex-direction: row; /* Side-by-side on larger screens */
+        text-align: left;
+    }
+}
+
+.image-wrapper {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0; /* Initial state for animation */
+    transform: translateY(20px); /* Initial state for animation */
+    animation: fadeInSlideUp 1s ease-out forwards 0.2s; /* CSS animation */
+}
+
+.hero-image {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px; /* Slightly rounded corners */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); /* Subtle shadow */
+}
+
+.content-wrapper {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 25px;
+    opacity: 0; /* Initial state for animation */
+    transform: translateY(20px); /* Initial state for animation */
+    animation: fadeInSlideUp 1s ease-out forwards 0.4s; /* CSS animation */
+}
+
+.tagline {
+    font-family: var(--font-heading);
+    font-size: 2.8em;
+    color: var(--primary-red);
+    line-height: 1.2;
+    margin: 0;
+    font-weight: 700;
+}
+
+.intro-text {
+    font-size: 1.15em;
+    color: var(--gray-text);
+    line-height: 1.6;
+    max-width: 600px; /* Limit width for readability */
+    margin: 0 auto; /* Center on smaller screens */
+}
+
+@media (min-width: 768px) {
+    .intro-text {
+        margin: 0; /* Align left on larger screens */
+    }
+}
+
+.cta-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px 30px;
+    background-color: var(--primary-red);
+    color: var(--light-text);
+    text-decoration: none;
+    border-radius: 50px; /* Pill shape */
+    font-family: var(--font-heading);
+    font-size: 1.2em;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+    box-shadow: 0 5px 15px rgba(231, 76, 60, 0.4);
+    position: relative;
+    overflow: hidden;
+    margin-top: 20px;
+}
+
+.cta-button:hover {
+    background-color: var(--secondary-red); /* Darker red on hover */
+    transform: translateY(-3px); /* Lift effect */
+    box-shadow: 0 8px 20px rgba(231, 76, 60, 0.6);
+}
+
+.button-text {
+    position: relative;
+    z-index: 1;
+    margin-right: 10px;
+}
+
+.arrow-icon {
+    font-size: 1.5em;
+    transition: transform 0.3s ease;
+    display: inline-block;
+    position: relative;
+    z-index: 1;
+}
+
+/* GSAP will override this for the button hover, but it's good as a fallback */
+.cta-button:hover .arrow-icon {
+    transform: translateX(5px); /* Arrow moves slightly on hover */
+}
+
+/* Footer */
+.main-footer {
+    padding: 20px 0;
+    color: var(--gray-text);
+    font-size: 0.9em;
+    margin-top: auto; /* Pushes footer to the bottom */
+}
+
+/* --- Keyframe Animations (CSS for entrance effects) --- */
+@keyframes fadeInSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Media Queries for Responsiveness */
+@media (max-width: 767px) {
+    .tagline {
+        font-size: 2em;
+    }
+
+    .intro-text {
+        font-size: 1em;
+    }
+
+    .cta-button {
+        font-size: 1em;
+        padding: 12px 25px;
+    }
+}

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caught in the Net - Social Media Awareness Campaign</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/gsap.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header class="main-header">
+            <nav class="navbar">
+                <a href="{{ url_for('home') }}" class="logo">Caught in the Net</a>
+                <ul class="nav-links">
+                    <li><a href="{{ url_for('home') }}">Home</a></li>
+                    <li><a href="{{ url_for('learn') }}">Learn</a></li>
+                    <li><a href="{{ url_for('take_action') }}">Take Action</a></li>
+                    
+                    <li><a href="{{ url_for('quiz') }}" class="quiz-link">Awareness Quiz</a></li>
+                    <li><a href="{{ url_for('trap_quiz') }}">Spot the Trap</a></li>
+                    
+                    <li><a href="{{ url_for('about') }}">About</a></li>
+                </ul>
+                <div class="hamburger" aria-label="Toggle navigation menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </nav>
+        </header>
+
+        <main class="hero-section">
+            <div class="image-wrapper">
+                <img src="{{ url_for('static', filename='images/social-media-trap.jpg') }}" alt="Person trapped by social media on a phone" class="hero-image">
+            </div>
+
+            <div class="content-wrapper">
+                <h1 class="tagline">Scroll. Like. Post. Repeat.<br>Are you trapped too?</h1>
+                <p class="intro-text">
+                    In today's interconnected world, social media offers incredible opportunities. But sometimes, the line between connection and captivity blurs. Our campaign helps you understand the hidden mechanisms of the 'social media trap' and empowers you to reclaim your digital well-being.
+                </p>
+                <a href="{{ url_for('quiz') }}" class="cta-button">
+                    <span class="button-text">Take the 5-Minute Awareness Quiz</span>
+                    <span class="arrow-icon">&#x2192;</span>
+                </a>
+            </div>
+        </main>
+
+        <footer class="main-footer">
+            <p>&copy; 2025 Caught in the Net Campaign. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

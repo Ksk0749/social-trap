@@ -1,0 +1,149 @@
+/* Full-screen wrapper */
+body, html {
+    height: 100%;
+    overflow: hidden; /* Prevent scrolling on the quiz page */
+}
+
+/* Watermark Background */
+.watermark-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Use your image, but make it huge, centered, and very faint */
+    background-image: url('../images/network_watermark.png');
+    background-position: center;
+    background-size: cover;
+    opacity: 0.5; /* Very subtle */
+    z-index: -1;
+    filter: grayscale(100%); /* Optional: make it black and white so it's less distracting */
+}
+
+.quiz-wrapper {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    padding: 20px;
+    position: relative;
+}
+
+/* Progress Bar */
+.progress-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 8px;
+    background-color: #333;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 20%; /* Starts at 20% for Q1 (1/5) */
+    background-color: var(--primary-red);
+    transition: width 0.5s ease-in-out;
+}
+
+.question-counter {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    color: var(--gray-text);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Quiz Card */
+.quiz-card {
+    width: 100%;
+    max-width: 600px;
+    /* Removed background color to make it feel more "open" and immersive, 
+       but you can add it back if text is hard to read: background-color: rgba(42, 42, 42, 0.8); */
+}
+
+.question-slide {
+    display: none; /* Hidden by default */
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+.question-slide.active {
+    display: block;
+    /* We'll let GSAP handle the actual fade-in animation */
+}
+
+.question-slide h2 {
+    font-family: var(--font-heading);
+    color: var(--light-text);
+    font-size: 2rem;
+    margin-bottom: 40px;
+    line-height: 1.3;
+}
+
+/* Options Styling */
+.options-group {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 40px;
+}
+
+.option {
+    display: flex;
+    align-items: center;
+    padding: 20px;
+    background-color: rgba(255, 255, 255, 0.05); /* Slight transparent bg */
+    border: 2px solid transparent;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.option:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* When an option is selected */
+.option.selected {
+    border-color: var(--primary-red);
+    background-color: rgba(231, 76, 60, 0.1); /* Faint red background */
+}
+
+.option input[type="radio"] {
+    display: none; /* Completely hide default radio */
+}
+
+.option-text {
+    font-size: 1.2rem;
+    color: var(--light-text);
+}
+
+/* Navigation Buttons */
+.quiz-nav {
+    display: flex;
+    justify-content: flex-end; /* Align button to the right */
+}
+
+#nextBtn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .question-slide h2 {
+        font-size: 1.5rem;
+    }
+    .option {
+        padding: 15px;
+    }
+    .option-text {
+        font-size: 1rem;
+    }
+}

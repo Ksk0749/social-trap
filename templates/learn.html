@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn - Caught in the Net</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/results.css') }}">
+    
+    <style>
+        /* New styles for the Learn page content */
+        .intro-paragraph {
+            font-size: 1.2em;
+            color: var(--gray-text);
+            max-width: 800px;
+            margin: 0 auto 40px auto;
+        }
+
+        .traps-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .trap-card {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            flex-basis: 400px; /* Each card will take up to 400px */
+            flex-grow: 1;
+            text-align: left;
+        }
+
+        .trap-card img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .trap-card h3 {
+            color: var(--primary-red);
+            font-family: var(--font-heading);
+            font-size: 1.8em;
+            margin-bottom: 15px;
+        }
+
+        .trap-card p {
+            font-size: 1.1em;
+            line-height: 1.6;
+            color: var(--gray-text);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="main-header">
+             <nav class="navbar">
+                <a href="{{ url_for('home') }}" class="logo">Caught in the Net</a>
+                <ul class="nav-links">
+                    <li><a href="{{ url_for('home') }}">Home</a></li>
+                    <li><a href="{{ url_for('learn') }}" class="quiz-link">Learn</a></li>
+                    <li><a href="{{ url_for('take_action') }}">Take Action</a></li>
+                    <li><a href="{{ url_for('quiz') }}">Awareness Quiz</a></li>
+                    <li><a href="{{ url_for('trap_quiz') }}">Spot the Trap</a></li>
+                    <li><a href="{{ url_for('about') }}">About</a></li>
+                </ul>
+                <div class="hamburger"><span></span><span></span><span></span></div>
+            </nav>
+        </header>
+
+        <main>
+            <div class="results-container">
+                <h1 class="result-title">Understand the Trap</h1>
+                <p class="intro-paragraph">
+                    Before you break free, you need to see the strings that hold you.
+                    These are the hidden mechanisms designed to keep you scrolling.
+                </p>
+
+                <div class="traps-grid">
+                    
+                    <div class="trap-card">
+                        <img src="{{ url_for('static', filename='images/learn-hourglass.jpg') }}" alt="Social media phone in an hourglass">
+                        <h3>The Attention Economy</h3>
+                        <p>
+                            Social media isn’t free — <strong>you are the product</strong>.
+                            Every scroll, every click, and every like is tracked to keep you hooked.
+                            Algorithms learn your behavior to keep your eyes on the screen.
+                            The longer you stay, the more they gain: your attention is the new currency.
+                        </p>
+                    </div>
+
+                    <div class="trap-card">
+                        <img src="{{ url_for('static', filename='images/learn-comparison.jpg') }}" alt="Social media icons weighing down a person">
+                        <h3>The Comparison Trap</h3>
+                        <p>
+                            Online, we compare, compete, and curate, often losing touch with real connection.
+                            We stack our real lives against someone else's highlight reel.
+                            A “like” can’t replace a conversation.
+                            True connection happens offline — where no algorithm listens.
+                        </p>
+                    </div>
+
+                    <div class="trap-card">
+                        <img src="{{ url_for('static', filename='images/learn-trapped.jpg') }}" alt="Person trapped inside a phone by notifications">
+                        <h3>The Dopamine Loop</h3>
+                        <p>
+                            Those red notification bubbles aren't just reminders; they're triggers.
+                            Each one provides a small, unpredictable hit of dopamine, a pleasure chemical in your brain.
+                            This creates a "dopamine loop" that leads to compulsive checking and addiction.
+                        </p>
+                    </div>
+
+                    <div class="trap-card">
+                        <img src="{{ url_for('static', filename='images/learn-think.jpg') }}" alt="Think before you click poster">
+                        <h3>Data, Privacy & Ethics</h3>
+                        <p>
+                            Awareness is protection. Every "fun quiz" you take and every app you grant access to can be
+                            harvesting your personal data. Knowing how your data is used, shared, and sold
+                            is the first step toward digital ethics. Always think before you click.
+                        </This>
+                    </div>
+                </div>
+
+                <div class="next-step">
+                    <h2>The goal isn’t to delete every app.</h2>
+                    <p>It’s to use them on your terms. Be informed. Be mindful. Be free.</p>
+                    <a href="{{ url_for('quiz') }}" class="cta-button">
+                        <span class="button-text">Test Your Awareness Now</span>
+                        <span class="arrow-icon">&#x2192;</span>
+                    </a>
+                </div>
+
+            </div>
+        </main>
+
+        <footer class="main-footer">
+            <p>&copy; 2025 Caught in the Net Campaign. All rights reserved.</p>
+        </footer>
+    </div>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

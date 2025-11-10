@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Take Action - Caught in the Net</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/results.css') }}"> <style>
+        /* Add styles for the pledge box from your example */
+        .pledge-box {
+            background: rgba(255,255,255,0.08);
+            padding: 40px;
+            border-radius: 15px;
+            max-width: 700px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            margin: 40px auto;
+        }
+        .pledge-box h2 {
+            color: var(--primary-red);
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        .pledge-box p {
+            color: var(--gray-text);
+            line-height: 1.7;
+            font-size: 1.1em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="main-header">
+             <nav class="navbar">
+                <a href="{{ url_for('home') }}" class="logo">Caught in the Net</a>
+                <ul class="nav-links">
+                    <li><a href="{{ url_for('home') }}">Home</a></li>
+                    <li><a href="{{ url_for('learn') }}">Learn</a></li>
+                    <li><a href="{{ url_for('take_action') }}" class="quiz-link">Take Action</a></li>
+                    <li><a href="{{ url_for('quiz') }}">Awareness Quiz</a></li>
+                    <li><a href="{{ url_for('trap_quiz') }}">Spot the Trap</a></li>
+                    <li><a href="{{ url_for('about') }}">About</a></li>
+                </ul>
+                <div class="hamburger"><span></span><span></span><span></span></div>
+            </nav>
+        </header>
+
+        <main>
+            <div class="results-container">
+                <h1 class="result-title">Ready to Take Action?</h1>
+                <p>Awareness is the first step. Action is the next. Choose how you want to start reclaiming your digital well-being today.</p>
+
+                <div class="pledge-box">
+                    <h2>The #BreakFree Pledge</h2>
+                    <p>
+                      I pledge to use social media mindfully — not mindlessly.<br>
+                      I will pause before I scroll, think before I post,<br>
+                      and connect with people, not just profiles.<br><br>
+                      I choose <strong>awareness over addiction</strong>,<br>
+                      <strong>purpose over pressure</strong>,<br>
+                      and <strong>presence over pixels</strong>.
+                    </p>
+                </div>
+
+                <div class="next-step">
+                    <h2>Join the 7-Day Detox Challenge</h2>
+                    <p>Ready for a bigger step? Join our free 7-day challenge to reset your habits. We'll send you one simple, actionable tip each day.</p>
+                    <a href="{{ url_for('detox_challenge') }}" class="cta-button">
+                        <span class="button-text">Start the Challenge</span>
+                        <span class="arrow-icon">&#x2192;</span>
+                    </a>
+                </div>
+            </div>
+        </main>
+
+        <footer class="main-footer">
+            <p>&copy; 2025 Caught in the Net Campaign. All rights reserved.</p>
+        </footer>
+    </div>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

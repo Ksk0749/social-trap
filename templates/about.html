@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - The Social Media Trap</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/results.css') }}">
+    
+    <style>
+        /* Specific styles for the About page */
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: left;
+        }
+        .about-content p {
+            font-size: 1.1em;
+            line-height: 1.7;
+            color: var(--gray-text);
+            margin-bottom: 25px;
+        }
+        .team-list {
+            margin-top: 40px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+        }
+        .team-list h3 {
+            color: var(--primary-red);
+            font-family: var(--font-heading);
+            font-size: 1.8em;
+            margin-bottom: 20px;
+        }
+        .team-list ul {
+            list-style: none;
+            padding-left: 0;
+            margin-top: 15px;
+        }
+        .team-list li {
+            font-size: 1.1em;
+            color: var(--light-text);
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="main-header">
+             <nav class="navbar">
+                <a href="{{ url_for('home') }}" class="logo">The Social Media Trap</a>
+                <ul class="nav-links">
+                    <li><a href="{{ url_for('home') }}">Home</a></li>
+                    <li><a href="{{ url_for('learn') }}">Learn</a></li>
+                    <li><a href="{{ url_for('take_action') }}">Take Action</a></li>
+                    <li><a href="{{ url_for('quiz') }}">Awareness Quiz</a></li>
+                    <li><a href="{{ url_for('trap_quiz') }}">Spot the Trap</a></li>
+                    <li><a href="{{ url_for('about') }}" class="quiz-link">About</a></li>
+                </ul>
+                <div class="hamburger"><span></span><span></span><span></span></div>
+            </nav>
+        </header>
+
+        <main>
+            <div class="results-container">
+                <h1 class="result-title">About Our Project</h1>
+                
+                <div class="about-content">
+                    <p>
+                        Welcome to "The Social Media Trap," a campaign dedicated to raising awareness about digital well-being and the ethical design of social platforms.
+                    </p>
+                    <p>
+                        This website was created as a group project by students at VIT-AP. Our mission is not to demonize technology, but to empower users with the knowledge to build a healthier, more mindful relationship with it. We believe that awareness is the first step toward reclaiming your time, focus, and mental peace.
+                    </p>
+
+                    <div class="team-list">
+                        <h3>Meet the Team</h3>
+                        <p>This project was a collaborative effort, with each member playing a valuable role in its creation.</p>
+                        
+                        <p><strong>Technical Development & Implementation:</strong></p>
+                        <ul>
+                            <li>V.V. Kaushik (24BCE7654)</li>
+			    <li>Raj Lakshmi (24BCE7797)</li>
+                        </ul>
+
+                        <p><strong>Content, Research & Campaign Contributors:</strong></p>
+                        <ul>
+                            <li>Ravi Shankar Singh (24BCE7668)</li>
+                            <li>G. Geethika (24BCE7902)</li>
+                            <li>S Harsha (24BCE7828)</li>
+                            <li>M Maruthi Yadav (24BCE7937)</li>
+                            <li>Thirupathi Pandey (24BCE7831)</li>
+                            <li>Thushara Reddy (24BCE7786)</li>
+                            <li>K Dinesh (24BCE7817)</li>
+                            <li>Kavyansh Sinha (24BCE8009)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="next-step">
+                    <p>We hope this project helps you think differently about your digital life. The next step is yours to take.</p>
+                    <a href="{{ url_for('take_action') }}" class="cta-button">
+                        <span class="button-text">Join the 7-Day Challenge</span>
+                        <span class="arrow-icon">&#x2192;</span>
+                    </a>
+                </div>
+            </div>
+        </main>
+
+        <footer class="main-footer">
+            <p>&copy; 2025 The Social Media Trap Campaign. All rights reserved.</p>
+        </footer>
+    </div>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

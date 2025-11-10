@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Result - Caught in the Net</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/results.css') }}">
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <style>
+        .graph-wrapper {
+            max-width: 300px !important; 
+            margin: 20px auto; 
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="main-header">
+             <nav class="navbar">
+                <a href="{{ url_for('home') }}" class="logo">Caught in the Net</a>
+                <ul class="nav-links">
+                    <li><a href="{{ url_for('home') }}">Home</a></li>
+                    <li><a href="{{ url_for('learn') }}">Learn</a></li>
+                    <li><a href="{{ url_for('take_action') }}">Take Action</a></li>
+                    <li><a href="{{ url_for('quiz') }}" class="quiz-link">Awareness Quiz</a></li>
+                    <li><a href="{{ url_for('trap_quiz') }}">Spot the Trap</a></li>
+                    <li><a href="{{ url_for('about') }}">About</a></li>
+                </ul>
+                <div class="hamburger"><span></span><span></span><span></span></div>
+            </nav>
+        </header>
+
+        <main>
+            <div class="results-container">
+                <h1 class="result-title">{{ advice.title }}</h1>
+                <p>{{ advice.message }}</p>
+
+                <div class="graph-wrapper">
+                    <canvas id="resultChart"></canvas>
+                </div>
+
+                <div class="next-step">
+                    <p>{{ advice.next_step }}</p>
+                    <a href="{{ advice.link }}" class="cta-button">
+                        <span class="button-text">Take the Next Step</span>
+                        <span class="arrow-icon">&#x2192;</span>
+                    </a>
+                </div>
+            </div>
+        </main>
+
+        <footer class="main-footer">
+            <p>&copy; 2025 THE SOCIAL MEDIA TRAP Campaign. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const ctx = document.getElementById('resultChart').getContext('2d');
+            
+            // Get data passed from Flask
+            const chartData = {{ advice.chart_data | tojson }};
+            const chartLabels = {{ advice.chart_labels | tojson }};
+
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: chartLabels,
+                    datasets: [{
+                        data: chartData,
+                        backgroundColor: ['#E74C3C', '#4a4a4a'], // Red and Gray
+                        borderWidth: 0 
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    cutout: '70%', 
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: { color: '#f0f0f0', font: { size: 14, family: "'Roboto', sans-serif" }, padding: 20 }
+                        },
+                        tooltip: {
+                             enabled: false 
+                        }
+                    },
+                    animation: {
+                        animateScale: true,
+                        animateRotate: true,
+                        duration: 2000, 
+                        easing: 'easeOutQuart'
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

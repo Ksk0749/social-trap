@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ethical Traps Quiz - Caught in the Net</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/trap_quiz.css') }}">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body>
+    <div class="watermark-bg"></div>
+
+    <div class="quiz-wrapper">
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <p class="question-counter">Question <span id="currentQuestionNum">1</span> of 5</p>
+
+        <div class="quiz-card">
+            <form id="trapQuizForm" action="{{ url_for('submit_trap_quiz') }}" method="POST">
+                
+                <div class="question-slide active" data-question="1">
+                    <h2>You see a friend mocking a classmate's private message on their story, name visible. What do you do?</h2>
+                    <div class="options-group">
+                        <label class="option">
+                            <input type="radio" name="q1" value="a" required>
+                            <span class="option-text">(a) Message friend privately, explain it's harmful, and ask them to remove it.</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q1" value="b">
+                            <span class="option-text">(b) Feel uncomfortable, tap past the story, and don't engage.</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q1" value="c">
+                            <span class="option-text">(c) Laugh along or reply with a "haha" emoji.</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="question-slide" data-question="2">
+                    <h2>A relative shares a debunked conspiracy video in the family chat, and others are believing it.</h2>
+                    <div class="options-group">
+                        <label class="option">
+                            <input type="radio" name="q2" value="a" required>
+                            <span class="option-text">(a) Politely share a link from a reputable fact-checking website to debunk the claims.</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q2" value="b">
+                            <span class="option-text">(b) Stay silent to avoid family drama, hoping someone else corrects them.</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q2" value="c">
+                            <span class="option-text">(c) Reply "interesting point" or "you never know," implicitly validating it.</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="question-slide" data-question="3">
+                    <h2>After scrolling influencer posts, you feel anxious and inadequate about your own life.</h2>
+                    <div class="options-group">
+                        <label class="option">
+                            <input type="radio" name="q3" value="a" required>
+                            <span class="option-text">(a) Recognize the feeling, close the app, and consider unfollowing those accounts.</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q3" value="b">
+                            <span class="option-text">(b) Feel bad, but keep scrolling, hoping to find something to feel better.</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q3" value="c">
+                            <span class="option-text">(c) Post a fabricated, overly positive post of your own to "compete."</span>
+                        </label>
+                    </div>
+                </div>
+
+                 <div class="question-slide" data-question="4">
+                    <h2>A new "fun personality quiz" asks for your full name, birthdate, and account access.</h2>
+                    <div class="options-group">
+                        <label class="option">
+                            <input type="radio" name="q4" value="a" required>
+                            <span class="option-text">(a) Recognize it as data harvesting, avoid it, and warn friends.</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q4" value="b">
+                            <span class="option-text">(b) Feel tempted but decide not to take it, though unsure why.</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q4" value="c">
+                            <span class="option-text">(c) Enthusiastically take it, entering all your personal information.</span>
+                        </label>
+                    </div>
+                </div>
+
+                 <div class="question-slide" data-question="5">
+                    <h2>You notice your feed only shows one political viewpoint, and opposing views are attacked.</h2>
+                    <div class="options-group">
+                        <label class="option">
+                            <input type="radio" name="q5" value="a" required>
+                            <span class="option-text">(a) Actively seek out reputable, diverse sources outside your feed.</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q5" value="b">
+                            <span class="option-text">(b) Enjoy seeing content you agree with, but don't take action.</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q5" value="c">
+                            <span class="option-text">(c) Actively mute or unfollow anyone who challenges your established views.</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="quiz-nav">
+                    <button type="button" id="nextBtn" class="cta-button" disabled>Next Question →</button>
+                    <button type="submit" id="submitBtn" class="cta-button" style="display: none;">See My Results</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/trap_quiz.js') }}"></script>
+</body>
+</html>

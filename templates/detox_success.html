@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Success! - Caught in the Net</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/results.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header class="main-header">
+             <nav class="navbar">
+                <a href="{{ url_for('home') }}" class="logo">Caught in the Net</a>
+                <ul class="nav-links">
+                    <li><a href="{{ url_for('home') }}">Home</a></li>
+                    <li><a href="{{ url_for('learn') }}">Learn</a></li>
+                    <li><a href="{{ url_for('take_action') }}" class="quiz-link">Take Action</a></li>
+                    <li><a href="{{ url_for('quiz') }}">Awareness Quiz</a></li>
+                    <li><a href="{{ url_for('trap_quiz') }}">Spot the Trap</a></li>
+                    <li><a href="{{ url_for('about') }}">About</a></li>
+                </ul>
+                <div class="hamburger"><span></span><span></span><span></span></div>
+            </nav>
+        </header>
+
+        <main>
+            <div class="results-container">
+                <h1 class="result-title">✅ You're In!</h1>
+                <p>Thank you for joining the 7-Day Detox Challenge. Your first challenge will be on its way to your inbox soon.</p>
+                <p><strong>#BreakFreeFromTheTrap</strong></p>
+
+                <div class="next-step">
+                    <a href="{{ url_for('home') }}" class="cta-button">
+                        <span class="button-text">Back to Home</span>
+                        <span class="arrow-icon">&#x2192;</span>
+                    </a>
+                </div>
+            </div>
+        </main>
+
+        <footer class="main-footer">
+            <p>&copy; 2025 Caught in the Net Campaign. All rights reserved.</p>
+        </footer>
+    </div>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
